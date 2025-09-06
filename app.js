@@ -21,4 +21,11 @@ app.use('/api/auth', AuthRoutes);
 //cart Routes
 app.use('/api/cart',cartRoutes)
 
+app.use((req, res) => {
+    res.status(404).json({ success: false, message: 'Route Not Found' });
+});
+app.use('/', (req, res) => {
+    res.send("API WORKING").status(200).json({ success: false, message: 'API WORKING' });
+});
+
 module.exports = app;
