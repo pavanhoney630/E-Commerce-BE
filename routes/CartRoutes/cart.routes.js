@@ -10,7 +10,7 @@ const authToken = require("../../middlewares/Auth.middleware");
 const router = express.Router();
 
 // Fetch products
-router.get("/products-cart", authToken, getProductsAndCart);
+router.get("/products-cart", getProductsAndCart);
 
 // Add Prodct to cart
 router.post("/add/:productId", authToken, addToCart);
